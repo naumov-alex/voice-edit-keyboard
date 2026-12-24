@@ -1,0 +1,244 @@
+<resources>
+    <string name="app_name">Parakeetype</string>
+    <string name="service_name">Parakeetype Speech Recognition</string>
+    <string name="subtype_voice">Parakeetype Voice Input</string>
+
+    <!-- Navigation titles -->
+    <string name="nav_title_model">Install Model</string>
+    <string name="nav_title_input">Microphone, Trigger &amp; Layout</string>
+    <string name="nav_title_speech">Speech Processing</string>
+    <string name="nav_title_tools">Diagnostics</string>
+    <string name="nav_title_replacements">Word Replacements</string>
+
+    <!-- Common actions -->
+    <string name="action_open_settings">Open Settings</string>
+    <string name="action_grant_permission">Grant Permission</string>
+    <string name="action_download">Install</string>
+    <string name="action_manage">Manage</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_set_as_active">Set as Active</string>
+    <string name="action_open_parakeetype">Open Parakeetype</string>
+
+    <!-- Common states -->
+
+    <!-- Content descriptions -->
+    <string name="cd_back">Back</string>
+    <string name="cd_switch_keyboard">Switch keyboard</string>
+    <string name="cd_delete_all">Delete all text</string>
+    <string name="cd_delete_word">Delete last word</string>
+    <string name="cd_action_search">Search</string>
+    <string name="cd_action_go">Go</string>
+    <string name="cd_action_next">Next</string>
+    <string name="cd_action_enter">Enter</string>
+    <string name="cd_action_send">Send</string>
+    <string name="cd_action_done">Done</string>
+    <string name="cd_active_model">Active model</string>
+    <string name="cd_delete_model">Delete model</string>
+    <string name="cd_delete_replacement">Delete replacement</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_status_error">Error</string>
+    <string name="cd_talk_disabled">Talk button disabled - engine not ready</string>
+    <string name="cd_talk_stop_continuous">Stop continuous recording</string>
+    <string name="cd_talk_tap_stop">Tap to stop recording</string>
+    <string name="cd_talk_stop">Stop recording</string>
+    <string name="cd_talk_tap_start">Tap to start recording</string>
+    <string name="cd_talk_hold_start">Start recording (hold) · swipe left to lock</string>
+    <string name="cd_talk_hold_start_right">Start recording (hold) · swipe right to lock</string>
+
+    <!-- Home screen -->
+    <string name="home_section_setup">Setup</string>
+    <string name="home_section_configuration">Configuration</string>
+    <string name="home_ime_enabled">Keyboard enabled</string>
+    <string name="home_ime_not_enabled">Keyboard not enabled</string>
+    <string name="home_ime_enabled_subtitle">Parakeetype is in the keyboard list.</string>
+    <string name="home_ime_not_enabled_subtitle">Add Parakeetype in system keyboard settings.</string>
+    <string name="home_mic_granted">Microphone access granted</string>
+    <string name="home_mic_required">Microphone permission required</string>
+    <string name="home_mic_granted_subtitle">Audio is processed entirely on-device.</string>
+    <string name="home_mic_required_subtitle">Tap to grant microphone access.</string>
+    <string name="home_model_ready">Model ready</string>
+    <string name="home_model_not_downloaded">Model not installed</string>
+    <string name="home_model_ready_subtitle">A transcription model is installed and ready.</string>
+    <string name="home_model_not_downloaded_subtitle">Install a transcription model to use the keyboard.</string>
+    <string name="home_recognizer_default">System voice input set</string>
+    <string name="home_recognizer_not_default">System voice input not set</string>
+    <string name="home_recognizer_default_subtitle">Other apps use Parakeetype for speech-to-text.</string>
+    <string name="home_recognizer_not_default_subtitle">Optional: select Parakeetype as the system voice input so other apps can use it.</string>
+    <string name="home_recognizer_not_default_speech_subtitle">Optional: under Speech › Voice input, select Parakeetype so other apps can use it.</string>
+    <string name="home_pref_input">Microphone, Trigger Mode &amp; Layout</string>
+    <string name="home_pref_speech">Voice Activity, Post-Processing &amp; Model Memory</string>
+    <string name="home_pref_tools">Diagnostics</string>
+    <string name="home_pref_replacements">Word Replacements</string>
+
+    <!-- Preferences screen -->
+    <string name="pref_trigger_mode_title">Trigger Mode</string>
+    <string name="pref_trigger_mode_subtitle">How to start and stop voice recording.</string>
+    <string name="pref_trigger_hold">Hold to Talk</string>
+    <string name="pref_trigger_tap_toggle">Tap to Toggle</string>
+    <string name="pref_instant_mode_title">Instant Mode</string>
+    <string name="pref_instant_mode_subtitle">Starts listening as soon as you switch to Parakeetype, e.g. with the microphone key of another keyboard. Once you stop speaking, the text is typed and you are switched back to that keyboard. Recordings started with the talk button also switch back once their text is typed.</string>
+    <string name="pref_delete_title">Delete Button</string>
+    <string name="pref_delete_subtitle">What the trash button on the keyboard deletes. \"Last Sentence\" removes only the
+        most recent sentence before the cursor, so a long document is never wiped by accident.
+    </string>
+    <string name="pref_delete_all">All Text</string>
+    <string name="pref_delete_last_sentence">Last Sentence</string>
+    <string name="pref_position_title">Keyboard Position</string>
+    <string name="pref_position_subtitle">Where the keyboard controls sit. Left or right keeps them within reach of one
+        thumb — useful in landscape, for left-handed use and on tablets.
+    </string>
+    <string name="pref_position_portrait">In portrait</string>
+    <string name="pref_position_landscape">In landscape</string>
+    <string name="pref_position_left">Left</string>
+    <string name="pref_position_center">Center</string>
+    <string name="pref_position_right">Right</string>
+    <string name="pref_left_handed_title">Left-Handed Mode</string>
+    <string name="pref_left_handed_subtitle">Mirrors the keyboard buttons: Enter moves to the left edge, and you lock a recording by dragging the talk button to the right.</string>
+    <string name="pref_vad_title">Voice Activity Detection (VAD)</string>
+    <string name="pref_vad_subtitle">Uses Silero VAD to filter out silence and background noise before transcription.
+        Disable only if VAD is cutting off the start of your speech or producing empty results.
+    </string>
+    <string name="pref_postprocessing_title">Transcript Post-Processing</string>
+    <string name="pref_postprocessing_subtitle">Removes filler words (uh, um, hmm), collapses stutters, and cleans up
+        repeated phrases the model sometimes hallucinates. Disable to receive the exact raw model output - useful for
+        diagnosing whether cleaning is responsible for dropped or altered words.
+    </string>
+    <string name="pref_keep_loaded_title">Keep Model Loaded</string>
+    <string name="pref_keep_loaded_subtitle">Keeps the speech model in memory while you use another keyboard, so
+        dictation is ready instantly when you switch back instead of reloading the model. Runs a foreground service with
+        a persistent notification and keeps about 700 MB of RAM in use.
+    </string>
+    <string name="pref_load_on_startup_title">Load Model on Startup</string>
+    <string name="pref_load_on_startup_subtitle">Loads the speech model in the background after the device starts, after an app update and after a backup, so dictation is ready right away. Requires Keep Model Loaded.</string>
+    <string name="pref_diagnostics_title">Pipeline Diagnostics</string>
+    <string name="pref_diagnostics_subtitle">Shows a live badge on the keyboard with counters for window trims,
+        alignment recoveries, and discarded blank strides. Useful for diagnosing pipeline issues; off by default.
+    </string>
+    <string name="replacements_description">Replaces words or phrases in your transcripts, e.g. a name the model keeps getting wrong. Matches whole words and ignores upper and lower case. Applied as part of the transcript post-processing.</string>
+    <string name="replacements_add">Add Replacement</string>
+    <string name="replacements_edit">Edit Replacement</string>
+    <string name="replacements_empty">No replacements yet.</string>
+    <string name="replacements_from_label">Word or phrase</string>
+    <string name="replacements_to_label">Replace with</string>
+    <string name="replacements_to_hint">Leave empty to remove it.</string>
+    <string name="replacements_removed">(removed)</string>
+    <string name="replacements_import">Import from file</string>
+    <string name="replacements_export">Export to file</string>
+    <string name="replacements_import_title">Import Replacements</string>
+    <string name="replacements_import_message">Add the file\'s replacements to your table, or replace your table with them? When adding, a replacement for a word that is already in the table overwrites it.</string>
+    <string name="replacements_import_add">Add</string>
+    <string name="replacements_import_replace">Replace</string>
+    <string name="replacements_imported">Replacements imported: %1$d</string>
+    <string name="replacements_exported">Replacements exported: %1$d</string>
+    <string name="replacements_import_failed">Could not read the file.</string>
+    <string name="replacements_import_empty">No replacements found in the file.</string>
+    <string name="replacements_export_failed">Could not write the file.</string>
+    <string name="settings_import">Import settings</string>
+    <string name="settings_export">Export settings</string>
+    <string name="settings_imported">Settings imported</string>
+    <string name="settings_exported">Settings exported</string>
+
+    <!-- Model screen -->
+    <string name="model_screen_title">Speech Recognition Models</string>
+    <string name="model_screen_subtitle">Install a model and tap \"Set as Active\" to use it for transcription. Only
+        one model is loaded at a time. Parakeetype has no internet access: you download the model file in your browser and
+        import it here.
+    </string>
+    <string name="model_size_format">~%d MB</string>
+    <string name="model_active_label">Active model</string>
+    <string name="dialog_delete_title">Confirm Deletion</string>
+    <string name="dialog_delete_message">Are you sure you want to delete this model? This action cannot be undone.
+    </string>
+    <string name="model_install_explanation">1. Download the model file (~%d MB, one ZIP archive) in your browser.\n2. Tap \"Import model file\" and pick the downloaded archive.\nAfter importing you can delete the archive from your Downloads folder.</string>
+    <string name="action_download_in_browser">Download in browser</string>
+    <string name="action_import_model_file">Import model file</string>
+    <string name="model_importing_format">Importing… %d%%</string>
+    <string name="model_no_browser">No browser found to open the download link.</string>
+    <string name="model_import_success">Model imported. You can now delete the downloaded archive.</string>
+    <string name="model_import_not_archive">The selected file is not a Parakeetype model archive.</string>
+    <string name="model_import_missing_files">The archive is incomplete. Missing: %s</string>
+    <string name="model_import_corrupted">The archive is damaged (checksum mismatch): %s. Download it again.</string>
+    <string name="model_import_io_error">Import failed: %s</string>
+
+    <!-- Inference service notifications -->
+    <string name="notif_channel_name">Parakeetype Voice Transcription</string>
+    <string name="notif_channel_desc">Shown while the voice transcription engine is active</string>
+    <string name="notif_engine_loading">Loading transcription engine\u2026</string>
+    <string name="notif_model_not_downloaded">Model not installed - open Parakeetype to install it</string>
+    <string name="notif_engine_ready">Parakeetype ready (%s)</string>
+    <string name="notif_engine_failed">Engine failed to load: %s</string>
+
+    <!-- Keyboard status messages -->
+    <string name="status_transcribing">Transcribing…</string>
+    <string name="status_no_speech">Didn\'t catch that — try again</string>
+    <string name="status_engine_model_missing">Model not installed - open Parakeetype to install it</string>
+    <string name="status_engine_loading">Loading transcription engine…</string>
+    <string name="status_error_mic_permission">Microphone permission denied - open Parakeetype to grant it</string>
+    <string name="status_error_mic_init">Could not open the microphone</string>
+    <string name="status_error_mic_busy">The microphone is in use by another app</string>
+    <string name="status_error_transcription">Transcription failed</string>
+    <string name="status_error_audio_capture">Audio capture failed</string>
+    <string name="status_error_engine_load">Engine failed to load</string>
+
+
+    <!-- Preferences · microphone section -->
+    <string name="pref_mic_title">Microphone</string>
+    <string name="pref_mic_subtitle">Calibrate to pick the clearest mic for short words like \"Thanks\".</string>
+    <string name="pref_mic_calibrate">Calibrate microphones</string>
+    <string name="pref_raw_mic_title">Raw microphone (no echo cancellation)</string>
+    <string name="pref_raw_mic_subtitle">Bypasses the platform\'s echo cancellation and noise suppression. Enable this when
+        transcribing audio that plays from the device\'s own speaker (e.g. a voicemail on speakerphone) - with the default
+        source the speaker signal is cancelled out of the microphone and transcribes as silence. Slightly less clean
+        capture in noisy rooms.
+    </string>
+
+    <!-- Microphone calibration -->
+    <string name="calib_subtitle">Pick the microphone that captures the clearest high-frequency detail. The speech model needs it to resolve short words like \"Thanks\".</string>
+    <string name="calib_instructions">Wait for the red indicator on each microphone, then say \'thanks\' clearly. The clearest mic is picked automatically.</string>
+    <string name="calib_start">Start calibration</string>
+    <string name="calib_mic_of">Microphone %1$d of %2$d</string>
+    <string name="calib_speak_now">Say \'thanks\' now</string>
+    <string name="calib_get_ready">Get ready to say \'thanks\'</string>
+    <string name="calib_done">Calibration complete</string>
+    <string name="calib_best">Best microphone</string>
+    <string name="calib_hf">High-freq</string>
+    <string name="calib_snr">SNR</string>
+    <string name="calib_saved">Saved as preferred microphone</string>
+    <string name="calib_run_again">Run again</string>
+    <string name="calib_no_mics">No microphones found.</string>
+    <string name="calib_current">Current</string>
+    <string name="mic_builtin">Built-in mic</string>
+    <string name="mic_builtin_format">Built-in mic (%s)</string>
+    <string name="mic_wired_headset">Wired headset</string>
+    <string name="mic_type_format">Mic %d</string>
+    <string name="mic_front_back">front &amp; back</string>
+    <string name="mic_stereo">stereo</string>
+    <string name="mic_mono">mono</string>
+
+    <!-- Crash reports (local only, shared on request) -->
+    <string name="crash_channel_name">Crash reports</string>
+    <string name="crash_channel_desc">Shown after Parakeetype crashed, to share the crash log</string>
+    <string name="crash_notif_title">Parakeetype crashed</string>
+    <string name="crash_notif_text">Tap to share the crash log</string>
+    <string name="crash_dialog_title">Parakeetype crashed</string>
+    <string name="crash_dialog_message">A log of the crash was saved on this device. Sharing it with the developer helps to fix the problem.\n\nThe log only contains Parakeetype\'s own log lines, but these may include text you dictated. It is never sent anywhere unless you share it.</string>
+    <string name="crash_action_share">Share</string>
+    <string name="crash_action_dismiss">Dismiss</string>
+    <string name="crash_share_title">Share crash log</string>
+
+    <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
+    <string name="voice_input_label">Parakeetype voice input</string>
+    <string name="voice_input_speak_now">Speak now</string>
+    <string name="voice_input_transcribing">Transcribing…</string>
+    <string name="voice_input_done">Done</string>
+    <string name="voice_input_retry">Try again</string>
+    <string name="voice_input_error_no_model">No speech model installed. Open Parakeetype to install one.</string>
+    <string name="voice_input_error_permission">Parakeetype needs microphone access.</string>
+    <string name="voice_input_error_audio">The microphone could not be opened.</string>
+    <string name="voice_input_error_generic">Speech recognition failed.</string>
+    <string name="instant_pause_title">Pause after speech</string>
+    <string name="instant_pause_duration">%1$d s</string>
+</resources>

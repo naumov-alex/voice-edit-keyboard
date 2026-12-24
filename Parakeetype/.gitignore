@@ -1,0 +1,45 @@
+# Gradle files
+.gradle/
+build/
+
+# Kotlin Gradle plugin project cache (daemon error logs, sessions)
+.kotlin/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
+
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# Android Profiling
+*.hprof
+/local/
+/.github/copilot-instructions.md
+
+# Speech WAV test fixtures - internal development data, not published
+/app/src/test/resources/audio/
+
+# build output
+/app/release

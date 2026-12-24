@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Parakeetype" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Splash window background; matches the Compose light scheme so the
+             first frame does not cause a brightness jump. -->
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <!-- VoiceInputActivity: transparent, undimmed window; the Compose sheet floats over the caller.
+         Inherits Theme.Parakeetype (incl. its night variant) by name. -->
+    <style name="Theme.Parakeetype.VoiceInput">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>
