@@ -1250,11 +1250,7 @@ public class LatinIME extends InputMethodService implements
     // completely replace #onCodeInput.
     public void onEvent(@NonNull final Event event) {
         if (KeyCode.VOICE_CORRECTION == event.getKeyCode()) {
-            final SettingsValues settings = mSettings.getCurrent();
-            if (!settings.mIsLocked && settings.mInputAttributes.permitsVoiceCorrection()) {
-                mInputLogic.finishInput();
-                mVoiceCorrection.start();
-            }
+            startVoiceCorrection();
             return;
         }
         mVoiceCorrection.cancel();
@@ -1267,9 +1263,18 @@ public class LatinIME extends InputMethodService implements
         mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
     }
 
-    public void setVoiceCorrectionStatus(@Nullable final CharSequence message, final boolean canStop) {
+    public void startVoiceCorrection() {
+        final SettingsValues settings = mSettings.getCurrent();
+        if (!settings.mIsLocked && settings.mInputAttributes.permitsVoiceCorrection()) {
+            mInputLogic.finishInput();
+            mVoiceCorrection.start();
+        }
+    }
+
+    public void setVoiceCorrectionStatus(@Nullable final CharSequence message, final int actionLabel,
+            @Nullable final Runnable action) {
         if (mSuggestionStripView != null) {
-            mSuggestionStripView.setVoiceCorrectionStatus(message, canStop ? mVoiceCorrection::stop : null);
+            mSuggestionStripView.setVoiceCorrectionStatus(message, actionLabel, action);
         }
     }
 

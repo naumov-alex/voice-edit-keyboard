@@ -28,6 +28,15 @@ class VoiceCorrectionMatcherTest {
     }
 
     @Test
+    fun lowercasesEnglishQuestionsAndContractionsAfterAComma() {
+        val text = "Hello, Now is your pay?"
+        assertCorrection(text, "Now is your pay", "How is your day?", "how is your day")
+        assertCorrection(text, "Now is your pay", "How's your day?", "how's your day")
+        assertCorrection(text, "Now is your pay", "How’s your day?", "how’s your day")
+        assertCorrection("Now is your pay?", "Now is your pay", "How’s your day?", "How’s your day")
+    }
+
+    @Test
     fun preservesSentenceInitialsNamesAndAcronyms() {
         assertCorrection("Голос пока нет.", "Голос", "Голоса.", "Голоса")
         assertCorrection("Уже понятно. «голос нужен».", "голос", "Голоса.", "Голоса")

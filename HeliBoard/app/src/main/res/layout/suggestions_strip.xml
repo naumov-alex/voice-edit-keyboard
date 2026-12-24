@@ -85,11 +85,10 @@
             android:paddingStart="12dp"
             android:paddingEnd="12dp" />
         <ImageButton
-            android:id="@+id/finish_voice_correction"
+            android:id="@+id/voice_correction_action"
             style="?attr/suggestionWordStyle"
             android:layout_width="@dimen/config_suggestions_strip_edge_key_width"
             android:layout_height="match_parent"
-            android:contentDescription="@string/voice_correction_finish"
             android:scaleType="center"
             android:soundEffectsEnabled="false"
             android:visibility="gone" />

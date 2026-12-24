@@ -43,7 +43,7 @@ internal class VoiceCorrection(private val ime: LatinIME) {
     private val statusHandler = Handler(Looper.getMainLooper())
     private val clearStatus = Runnable {
         recognizedSpeech = null
-        ime.setVoiceCorrectionStatus(null, false)
+        ime.setVoiceCorrectionStatus(null, 0, null)
     }
 
     fun start() {
@@ -167,7 +167,11 @@ internal class VoiceCorrection(private val ime: LatinIME) {
         val status = if (speech == null) message else runInKeyboardLocale(ime) { localized ->
             localized.getString(R.string.voice_correction_recognized, speech.replace('\n', ' '), message)
         }
-        ime.setVoiceCorrectionStatus(status, canStop)
+        when {
+            canStop -> ime.setVoiceCorrectionStatus(status, R.string.voice_correction_finish, ::stop)
+            inProgress -> ime.setVoiceCorrectionStatus(status, 0, null)
+            else -> ime.setVoiceCorrectionStatus(status, R.string.voice_correction_retry, ime::startVoiceCorrection)
+        }
         if (!inProgress) statusHandler.postDelayed(clearStatus, 4_000)
     }
 

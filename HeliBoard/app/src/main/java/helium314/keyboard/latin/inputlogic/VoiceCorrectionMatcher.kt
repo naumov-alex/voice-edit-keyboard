@@ -129,7 +129,8 @@ internal object VoiceCorrectionMatcher {
         val firstWord = query.first().value
         val sourceInitial = text[match.start]
         val spokenInitial = firstWord.first()
-        val lowercaseMidSentence = sourceInitial.isLowerCase() || firstWord.lowercase(Locale.ROOT) in englishQuestionWords
+        val englishStem = firstWord.takeWhile { it != '\'' && it != '’' }.lowercase(Locale.ROOT)
+        val lowercaseMidSentence = sourceInitial.isLowerCase() || englishStem in englishQuestionWords
         if (!lowercaseMidSentence || !spokenInitial.isUpperCase() ||
             firstWord.drop(1).any(Char::isUpperCase) ||
             Character.UnicodeScript.of(sourceInitial.code) != Character.UnicodeScript.of(spokenInitial.code) ||

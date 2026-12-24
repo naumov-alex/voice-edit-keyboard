@@ -1324,6 +1324,7 @@ New dictionary:
     <!-- new strings should go above the section for gesture data gathering -->
     <string name="voice_correction">Voice correction</string>
     <string name="voice_correction_finish">Finish voice correction</string>
+    <string name="voice_correction_retry">Retry voice correction</string>
     <string name="voice_correction_no_text">This field has no text available for correction</string>
     <string name="voice_correction_no_match">No clear match for the correction</string>
     <string name="voice_correction_install">Install and set up Parakeetype to use voice correction</string>

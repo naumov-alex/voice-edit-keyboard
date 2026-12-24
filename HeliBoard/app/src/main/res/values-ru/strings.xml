@@ -555,6 +555,7 @@
     <string name="delete_swipe_words">Слова</string>
     <string name="voice_correction">Исправить голосом</string>
     <string name="voice_correction_finish">Завершить исправление</string>
+    <string name="voice_correction_retry">Повторить исправление</string>
     <string name="voice_correction_no_text">В этом поле нет доступного текста для исправления</string>
     <string name="voice_correction_no_match">Не удалось однозначно найти фрагмент для замены</string>
     <string name="voice_correction_install">Установите и настройте Parakeetype для голосовых исправлений</string>

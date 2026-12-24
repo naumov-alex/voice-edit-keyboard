@@ -121,7 +121,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private val stripContents = findViewById<View>(R.id.suggestions_strip_wrapper)
     private val voiceCorrectionPanel = findViewById<View>(R.id.voice_correction_panel)
     private val voiceCorrectionStatus = findViewById<TextView>(R.id.voice_correction_status)
-    private val finishVoiceCorrection = findViewById<ImageButton>(R.id.finish_voice_correction)
+    private val voiceCorrectionAction = findViewById<ImageButton>(R.id.voice_correction_action)
+    private var voiceCorrectionActionLabel = 0
     private val incognitoIcon = KeyboardIconsSet.instance.getNewDrawable(ToolbarKey.INCOGNITO.name, context)
     private val toolbarArrowIcon = KeyboardIconsSet.instance.getNewDrawable(KeyboardIconsSet.NAME_TOOLBAR_KEY, context)
     private val defaultToolbarBackground: Drawable = toolbarExpandKey.background
@@ -504,26 +505,25 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
     }
 
-    fun setVoiceCorrectionStatus(message: CharSequence?, onStop: Runnable?) {
+    fun setVoiceCorrectionStatus(message: CharSequence?, actionLabel: Int, action: Runnable?) {
         voiceCorrectionPanel.isVisible = message != null
         stripContents.visibility = if (message == null) VISIBLE else INVISIBLE
-        finishVoiceCorrection.isVisible = onStop != null
-        finishVoiceCorrection.setOnClickListener(onStop?.let { stop ->
+        voiceCorrectionActionLabel = actionLabel
+        voiceCorrectionAction.isVisible = action != null
+        voiceCorrectionAction.setOnClickListener(action?.let {
             OnClickListener { button ->
                 AudioAndHapticFeedbackManager.getInstance()
                     .performHapticAndAudioFeedback(KeyCode.VOICE_CORRECTION, button, HapticEvent.KEY_PRESS)
-                stop.run()
+                it.run()
             }
         })
         if (message != null) {
             voiceCorrectionStatus.setTextColor(Settings.getValues().mColors.get(ColorType.KEY_TEXT))
             voiceCorrectionStatus.text = message
         }
-        if (onStop != null) {
-            finishVoiceCorrection.contentDescription = runInKeyboardLocale(context) {
-                it.getText(R.string.voice_correction_finish)
-            }
-            finishVoiceCorrection.setImageDrawable(
+        if (action != null) {
+            updateVoiceCorrectionDescriptions()
+            voiceCorrectionAction.setImageDrawable(
                 KeyboardIconsSet.instance.getNewDrawable(ToolbarKey.VOICE_CORRECTION.name, context)
             )
         }
@@ -536,7 +536,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             val label = localized.getText(R.string.voice_correction)
             toolbarKey?.contentDescription = label
             pinnedKey?.contentDescription = label
-            finishVoiceCorrection.contentDescription = localized.getText(R.string.voice_correction_finish)
+            voiceCorrectionAction.contentDescription = voiceCorrectionActionLabel.takeIf { it != 0 }
+                ?.let { localized.getText(it) }
         }
     }
 
