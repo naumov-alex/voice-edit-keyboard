@@ -31,6 +31,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+private const val STATUS_TIMEOUT_MILLIS = 4_000L
+
 internal class VoiceCorrection(private val ime: LatinIME) {
     private val service = ComponentName(
         "org.schabi.parakeetype",
@@ -55,7 +57,7 @@ internal class VoiceCorrection(private val ime: LatinIME) {
         val connection = ime.currentInputConnection ?: return
         val original = snapshot(connection)
         if (original == null || original.text.isBlank()) {
-            inform(R.string.voice_correction_no_text)
+            inform(R.string.voice_correction_no_text, timeoutMillis = 2_000)
             return
         }
         val serviceIntent = Intent(RecognitionService.SERVICE_INTERFACE).setPackage(service.packageName)
@@ -155,13 +157,23 @@ internal class VoiceCorrection(private val ime: LatinIME) {
         clearStatus.run()
     }
 
-    private fun inform(message: Int, canStop: Boolean = false, inProgress: Boolean = canStop) {
+    private fun inform(
+        message: Int,
+        canStop: Boolean = false,
+        inProgress: Boolean = canStop,
+        timeoutMillis: Long = STATUS_TIMEOUT_MILLIS,
+    ) {
         runInKeyboardLocale(ime) { localized ->
-            inform(localized.getText(message), canStop, inProgress)
+            inform(localized.getText(message), canStop, inProgress, timeoutMillis)
         }
     }
 
-    private fun inform(message: CharSequence, canStop: Boolean = false, inProgress: Boolean = canStop) {
+    private fun inform(
+        message: CharSequence,
+        canStop: Boolean = false,
+        inProgress: Boolean = canStop,
+        timeoutMillis: Long = STATUS_TIMEOUT_MILLIS,
+    ) {
         statusHandler.removeCallbacks(clearStatus)
         val speech = recognizedSpeech
         val status = if (speech == null) message else runInKeyboardLocale(ime) { localized ->
@@ -172,7 +184,7 @@ internal class VoiceCorrection(private val ime: LatinIME) {
             inProgress -> ime.setVoiceCorrectionStatus(status, 0, null)
             else -> ime.setVoiceCorrectionStatus(status, R.string.voice_correction_retry, ime::startVoiceCorrection)
         }
-        if (!inProgress) statusHandler.postDelayed(clearStatus, 4_000)
+        if (!inProgress) statusHandler.postDelayed(clearStatus, timeoutMillis)
     }
 
     private fun detectLanguage(text: String): String? {

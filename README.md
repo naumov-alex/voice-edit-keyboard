@@ -15,11 +15,11 @@ Dictate and fix text by voice on Android. Voice Edit Keyboard combines the [Heli
 4. If your device offers a separate **Voice input** or **Speech recognition** setting, select **Parakeetype** there as well. The HeliBoard microphone button uses Android's voice keyboard shortcut, so keep Parakeetype enabled in the on-screen keyboard list. The pencil button calls Parakeetype's speech recognizer directly.
 5. In Parakeetype, open **Microphone, Trigger & Layout** and turn on **Instant Mode** to start dictation as soon as you tap the microphone in HeliBoard. Set **Pause after speech** on the same screen. Once the pause ends, Parakeetype inserts the text and returns to HeliBoard.
 
-## 2. Add the microphone and pencil to the toolbar
+## 2. Use the HeliBoard toolbar
 
-1. In HeliBoard settings, open **Toolbar → Toolbar mode** and select **Toolbar keys and suggestions**.
-2. Open **Select pinned toolbar keys** and enable **Voice input** (microphone) and **Voice correction** (pencil). Both buttons appear next to suggestions when the toolbar is collapsed.
-3. To show both buttons in the expanded toolbar, also enable them under **Select toolbar keys**. In **Toolbar keys only** mode, use that list.
+On a new HeliBoard installation, **Voice input**, **Clipboard**, and **Voice correction** appear on the right, next to the suggestions. HeliBoard shows voice input when a voice keyboard is available and voice correction in supported text fields.
+
+To customize the buttons, use **Toolbar → Select pinned toolbar keys** for the collapsed panel and **Select toolbar keys** for the expanded panel.
 
 Try the buttons in a regular text field, such as a note. If the microphone is missing or opens another voice keyboard, check that Parakeetype is enabled and turn off any competing voice input keyboard in Android's keyboard settings. If **Voice correction** is missing from the toolbar settings, check that you're using the HeliBoard build from this project.
 

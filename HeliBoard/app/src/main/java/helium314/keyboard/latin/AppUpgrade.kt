@@ -34,7 +34,6 @@ import helium314.keyboard.latin.utils.ScriptUtils.script
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.SubtypeUtilsAdditional
 import helium314.keyboard.latin.utils.ToolbarKey
-import helium314.keyboard.latin.utils.defaultPinnedToolbarPref
 import helium314.keyboard.latin.utils.getResourceSubtypes
 import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.mainLayoutNameOrQwerty
@@ -126,7 +125,8 @@ private object AppUpgrade {
                     null
                 }
             }
-            val newPinnedKeysPref = (pinnedKeys.map { "${it.name},true" } + defaultPinnedToolbarPref.split(";"))
+            val availableKeys = ToolbarKey.entries.filterNot { it == ToolbarKey.CLOSE_HISTORY }
+            val newPinnedKeysPref = (pinnedKeys.map { "${it.name},true" } + availableKeys.map { "${it.name},false" })
                 .distinctBy { it.split(",").first() }
                 .joinToString(";")
             prefs.edit { putString(Settings.PREF_PINNED_TOOLBAR_KEYS, newPinnedKeysPref) }
