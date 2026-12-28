@@ -41,12 +41,8 @@ object ModelStorageManager {
     fun isModelReady(context: Context, modelId: ModelId): Boolean =
         isModelReady(context, ModelRegistry[modelId])
 
-    /**
-     * Legacy no-arg overload that checks the default [ModelId.DEFAULT] model.
-     * Kept for call-sites that have not yet been updated.
-     */
-    fun isModelReady(context: Context): Boolean =
-        isModelReady(context, ModelId.DEFAULT)
+    fun hasInstalledModel(context: Context): Boolean =
+        ModelRegistry.all.any { isModelReady(context, it) }
 
     /**
      * Returns the Silero VAD model ([SILERO_VAD_FILE]) from the first registered model's

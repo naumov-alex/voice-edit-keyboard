@@ -13,6 +13,7 @@ enum class ModelId(val storageDirName: String) {
     PARAKEET_ULTRA("parakeet-ultra"),
     PARAKEET_LITHUANIAN("parakeet-lithuanian"),
     VOXTRAL_MINI("voxtral-mini-4b"),
+    TINY_ASR_EN_RU_UK("tinyasr-en-ru-uk"),
     ;
 
     companion object {

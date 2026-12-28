@@ -175,22 +175,25 @@ private fun InstallActions(
             text = stringResource(R.string.model_install_explanation, modelInfo.approximateSizeMb),
             style = MaterialTheme.typography.bodySmall,
         )
-        OutlinedButton(
-            onClick = {
-                try {
-                    context.startActivity(
-                        Intent(Intent.ACTION_VIEW, Uri.parse(modelInfo.archiveUrl))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                } catch (_: ActivityNotFoundException) {
-                    onNoBrowser()
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Icon(Icons.Rounded.Download, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.action_download_in_browser))
+        val archiveUrl = modelInfo.archiveUrl
+        if (archiveUrl != null) {
+            OutlinedButton(
+                onClick = {
+                    try {
+                        context.startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse(archiveUrl))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    } catch (_: ActivityNotFoundException) {
+                        onNoBrowser()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(Icons.Rounded.Download, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.action_download_in_browser))
+            }
         }
         Button(
             // "*/*": browsers do not reliably tag the download as application/zip.

@@ -38,7 +38,6 @@ import kotlinx.coroutines.launch
 import org.schabi.parakeetype.R
 import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.inference.InferenceService
-import org.schabi.parakeetype.settings.model.ModelRegistry
 import org.schabi.parakeetype.settings.model.ModelStorageManager
 import org.schabi.parakeetype.settings.preferences.PreferencesViewModel
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
@@ -73,14 +72,14 @@ fun HomeScreen(
     // unconfigured view.
     var isImeEnabled by remember { mutableStateOf(isParakeetypeImeEnabled(context)) }
     var hasMicPermission by remember { mutableStateOf(PermissionHelper.hasRecordPermission(context)) }
-    var isModelReady by remember { mutableStateOf(ModelRegistry.all.any { ModelStorageManager.isModelReady(context, it) }) }
+    var isModelReady by remember { mutableStateOf(ModelStorageManager.hasInstalledModel(context)) }
     var isDefaultRecognizer by remember { mutableStateOf(isParakeetypeDefaultRecognizer(context)) }
 
     val micPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         hasMicPermission = granted
-        if (granted && ModelStorageManager.isModelReady(context)) {
+        if (granted && ModelStorageManager.hasInstalledModel(context)) {
             context.startForegroundService(Intent(context, InferenceService::class.java))
         }
     }
@@ -91,7 +90,7 @@ fun HomeScreen(
             override fun onResume(owner: LifecycleOwner) {
                 isImeEnabled = isParakeetypeImeEnabled(context)
                 hasMicPermission = PermissionHelper.hasRecordPermission(context)
-                isModelReady = ModelRegistry.all.any { ModelStorageManager.isModelReady(context, it) }
+                isModelReady = ModelStorageManager.hasInstalledModel(context)
                 isDefaultRecognizer = isParakeetypeDefaultRecognizer(context)
             }
         }

@@ -22,6 +22,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.IntentCompat
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.schabi.parakeetype.R
 import org.schabi.parakeetype.audio.ClientAudioReader
 import org.schabi.parakeetype.audio.PIPELINE_SAMPLE_RATE
@@ -29,7 +31,10 @@ import org.schabi.parakeetype.audio.PcmFormat
 import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.audio.VadFilter
 import org.schabi.parakeetype.inference.WordTiming
+import org.schabi.parakeetype.settings.model.ModelId
 import org.schabi.parakeetype.settings.model.ModelStorageManager
+import org.schabi.parakeetype.settings.model.TINY_ASR_LANGUAGES
+import org.schabi.parakeetype.settings.preferences.AppPreferences
 
 private const val TAG = "ParakeetypeRecognition"
 
@@ -166,15 +171,18 @@ class ParakeetypeRecognitionService : RecognitionService() {
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCheckRecognitionSupport(recognizerIntent: Intent, supportCallback: SupportCallback) {
-        val support = RecognitionSupport.Builder().apply {
-            if (ModelStorageManager.isModelReady(this@ParakeetypeRecognitionService)) {
-                setInstalledOnDeviceLanguages(PARAKEET_LANGUAGES)
-            } else {
-                // Installed by importing the model archive in the app; there is no download.
-                setSupportedOnDeviceLanguages(PARAKEET_LANGUAGES)
-            }
-        }.build()
-        supportCallback.onSupportResult(support)
+        scope.launch {
+            val model = AppPreferences(applicationContext).selectedModelId.first()
+            val languages = if (model == ModelId.TINY_ASR_EN_RU_UK) TINY_ASR_LANGUAGES else PARAKEET_LANGUAGES
+            val support = RecognitionSupport.Builder().apply {
+                if (ModelStorageManager.isModelReady(applicationContext, model)) {
+                    setInstalledOnDeviceLanguages(languages)
+                } else {
+                    setSupportedOnDeviceLanguages(languages)
+                }
+            }.build()
+            supportCallback.onSupportResult(support)
+        }
     }
 
     /**
@@ -183,7 +191,9 @@ class ParakeetypeRecognitionService : RecognitionService() {
      */
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onTriggerModelDownload(recognizerIntent: Intent) {
-        if (!ModelStorageManager.isModelReady(this)) showToast(R.string.voice_input_error_no_model, Toast.LENGTH_LONG)
+        scope.launch {
+            if (!isSelectedModelInstalled()) showToast(R.string.voice_input_error_no_model, Toast.LENGTH_LONG)
+        }
     }
 
     /** Like [onTriggerModelDownload], and tells [listener] whether the model is there. */
@@ -193,9 +203,16 @@ class ParakeetypeRecognitionService : RecognitionService() {
         attributionSource: AttributionSource,
         listener: ModelDownloadListener,
     ) {
-        val installed = ModelStorageManager.isModelReady(this)
-        if (!installed) showToast(R.string.voice_input_error_no_model, Toast.LENGTH_LONG)
-        reportModelDownload(installed, listener)
+        scope.launch {
+            val installed = isSelectedModelInstalled()
+            if (!installed) showToast(R.string.voice_input_error_no_model, Toast.LENGTH_LONG)
+            reportModelDownload(installed, listener)
+        }
+    }
+
+    private suspend fun isSelectedModelInstalled(): Boolean {
+        val model = AppPreferences(applicationContext).selectedModelId.first()
+        return ModelStorageManager.isModelReady(applicationContext, model)
     }
 
     private fun showToast(@StringRes text: Int, duration: Int) {

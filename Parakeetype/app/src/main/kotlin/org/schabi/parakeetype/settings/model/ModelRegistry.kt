@@ -17,6 +17,9 @@ private const val PARAKEET_ULTRA_ARCHIVE =
  * installed model's directory; see [ModelStorageManager.findVadModel].
  */
 const val SILERO_VAD_FILE = "silero_vad_v6.onnx"
+const val TINY_ASR_MODEL_FILE = "en-ru-uk.tzf"
+const val TINY_ASR_LANGUAGE_FILE = "tinylid.bin"
+internal val TINY_ASR_LANGUAGES = listOf("en", "ru", "uk")
 
 /**
  * One file of an installed model.
@@ -43,8 +46,8 @@ data class ModelInfo(
     val description: String,
     /** Approximate installed size displayed in the UI. */
     val approximateSizeMb: Int,
-    /** Browser download URL of the single-file model archive. */
-    val archiveUrl: String,
+    /** Browser download URL when a ready-to-import archive is hosted. */
+    val archiveUrl: String?,
     /** Files the archive must contain; all must be present for the model to be ready. */
     val files: List<ModelFile>,
 ) {
@@ -62,7 +65,7 @@ object ModelRegistry {
 
     //    val all: List<ModelInfo> = listOf(parakeetUltra, voxtralMini)
     val all: List<ModelInfo> =
-        listOf(parakeetUltra, parakeetLithuanian) // for now removed voxtralMini as I could not get it to run on-device within reasonable resource limits
+        listOf(tinyAsrEnRuUk, parakeetUltra, parakeetLithuanian)
 
     private val byId: Map<ModelId, ModelInfo> = all.associateBy { it.id }
 
@@ -70,6 +73,20 @@ object ModelRegistry {
     operator fun get(id: ModelId): ModelInfo =
         byId[id] ?: error("ModelRegistry: unknown ModelId $id")
 }
+
+private val tinyAsrEnRuUk = ModelInfo(
+    id = ModelId.TINY_ASR_EN_RU_UK,
+    displayName = "TinyASR (EN / RU / UK)",
+    description = "Offline speech recognition from Telegram for English, Russian and Ukrainian. " +
+            "Import tinyasr-en-ru-uk.zip to install.",
+    approximateSizeMb = 45,
+    archiveUrl = null,
+    files = listOf(
+        ModelFile(TINY_ASR_MODEL_FILE, "78ab8bfdf294829dcc804ec9403283bb9ce4e69483ea59812c49ea5934b7ee69"),
+        ModelFile(TINY_ASR_LANGUAGE_FILE, "fd4535843d26625a3267b5ca269e145007c62188da718672930bb409653e64bc"),
+        ModelFile(SILERO_VAD_FILE, "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"),
+    ),
+)
 
 // Moondream's further-trained Parakeet TDT 0.6B v3 in the sherpa-onnx layout
 // (separate decoder / joiner, 640-dim encoder output).

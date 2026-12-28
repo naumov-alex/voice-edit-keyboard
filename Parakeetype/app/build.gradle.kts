@@ -12,6 +12,7 @@ plugins {
 
 configure<ApplicationExtension> {
     namespace = "org.schabi.parakeetype"
+    ndkVersion = "28.0.13004108"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -24,6 +25,11 @@ configure<ApplicationExtension> {
         versionName = "0.7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        providers.gradleProperty("tinyasrArchive").orNull?.let { archive ->
+            externalNativeBuild {
+                cmake { arguments += "-DTINYASR_ARCHIVE=${file(archive).absolutePath}" }
+            }
+        }
     }
 
     buildTypes {
@@ -36,6 +42,12 @@ configure<ApplicationExtension> {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
     buildFeatures {
         compose = true

@@ -28,3 +28,7 @@
 # ---------------------------------------------------------------------------
 -keep class ai.onnxruntime.** { *; }
 -keepclassmembers class ai.onnxruntime.** { *; }
+
+-keepclasseswithmembers class org.schabi.parakeetype.inference.TinyAsrEngine {
+    native <methods>;
+}

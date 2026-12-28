@@ -52,7 +52,7 @@ class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (ModelStorageManager.isModelReady(this) && PermissionHelper.hasRecordPermission(this)) {
+        if (ModelStorageManager.hasInstalledModel(this) && PermissionHelper.hasRecordPermission(this)) {
             startForegroundService(Intent(this, InferenceService::class.java))
         }
 

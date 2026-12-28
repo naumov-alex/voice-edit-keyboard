@@ -10,7 +10,7 @@ Dictate and fix text by voice on Android. Voice Edit Keyboard combines the [Heli
 ## 1. Set up Parakeetype and HeliBoard
 
 1. Install the APKs for both apps from this project. To build them locally, follow [Build the APKs](#build-the-apks).
-2. Open **Parakeetype** and grant microphone access. Open **Install Model**, choose **Parakeet Ultra**, and tap **Download in browser**. Once the ZIP has downloaded (about 630 MB), tap **Import model file** and select it. Tap **Set as Active** if needed.
+2. Open **Parakeetype** and grant microphone access. Under **Install Model**, choose **TinyASR (EN / RU / UK)**, tap **Import model file**, and select `tinyasr-en-ru-uk.zip` (about 39 MB). Tap **Set as Active**. Generate the ZIP with `python Parakeetype/devtools/package-tinyasr.py`. Parakeet Ultra is also available on this screen via **Download in browser**.
 3. In Android settings, go to **Keyboard → On-screen keyboard** and enable **HeliBoard** and **Parakeetype**. The settings path may vary by device. Use the Android keyboard picker to choose **HeliBoard** for everyday typing. An APK built with `assembleDebug` appears as **HeliBoard debug**.
 4. If your device offers a separate **Voice input** or **Speech recognition** setting, select **Parakeetype** there as well. The HeliBoard microphone button uses Android's voice keyboard shortcut, so keep Parakeetype enabled in the on-screen keyboard list. The pencil button calls Parakeetype's speech recognizer directly.
 5. In Parakeetype, open **Microphone, Trigger & Layout** and turn on **Instant Mode** to start dictation as soon as you tap the microphone in HeliBoard. Set **Pause after speech** on the same screen. Once the pause ends, Parakeetype inserts the text and returns to HeliBoard.
@@ -30,7 +30,7 @@ Try the buttons in a regular text field, such as a note. If the microphone is mi
 
 ## Build the APKs
 
-The builds require JDK 17, Android SDK 37 (37.1 for Parakeetype), and Android NDK `28.0.13004108` for HeliBoard. Run these commands from the repository root in PowerShell.
+Use Android SDK 37 for HeliBoard and 37.1 for Parakeetype, and Android NDK `28.0.13004108` for both. Parakeetype also requires CMake 3.22.1 and Rust (stable, with Cargo on PATH). Its Gradle wrapper uses JDK 25. Install the Rust targets before the first Parakeetype build. Run these commands from the repository root in PowerShell.
 
 ```powershell
 Push-Location HeliBoard
@@ -38,6 +38,7 @@ Push-Location HeliBoard
 Pop-Location
 
 Push-Location Parakeetype
+rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
 .\gradlew.bat assembleDebug
 Pop-Location
 ```
