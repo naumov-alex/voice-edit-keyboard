@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.schabi.parakeetype.R
 import org.schabi.parakeetype.inference.PipelineDiagnostics
+import org.schabi.parakeetype.ui.appStringResource
 import org.schabi.parakeetype.ui.keyboard.KeyboardUiState
 import org.schabi.parakeetype.ui.theme.ParakeetypeKeyboardTheme
 
@@ -156,7 +157,7 @@ private fun TranscribingIndicator() {
 @Composable
 private fun NoSpeechIndicator() {
     Text(
-        text = stringResource(R.string.status_no_speech),
+        text = appStringResource(R.string.status_no_speech),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,

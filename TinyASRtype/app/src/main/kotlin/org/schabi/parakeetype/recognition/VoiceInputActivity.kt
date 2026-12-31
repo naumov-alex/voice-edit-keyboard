@@ -67,6 +67,7 @@ import org.schabi.parakeetype.R
 import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.inference.WordTiming
 import org.schabi.parakeetype.settings.SettingsActivity
+import org.schabi.parakeetype.ui.appStringResource
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
 
 private const val TAG = "VoiceInputActivity"
@@ -334,7 +335,7 @@ private fun VoiceInputSheet(
                         else -> prompt ?: stringResource(R.string.voice_input_speak_now)
                     }
                     is VoiceInputUiState.Transcribing -> stringResource(R.string.voice_input_transcribing)
-                    is VoiceInputUiState.Failed -> stringResource(state.message)
+                    is VoiceInputUiState.Failed -> appStringResource(state.message)
                 }
                 Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
 

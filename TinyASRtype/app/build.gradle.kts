@@ -55,6 +55,7 @@ configure<ApplicationExtension> {
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
     }
     androidResources {
         // Lists every values-<lang>/ folder in the manifest's localeConfig, so Android 13+
