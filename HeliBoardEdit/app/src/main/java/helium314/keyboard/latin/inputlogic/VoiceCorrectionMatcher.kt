@@ -91,41 +91,49 @@ internal object VoiceCorrectionMatcher {
             (startsAtFieldBoundary || word.range.first != 0) &&
                 (endsAtFieldBoundary || word.range.last != text.lastIndex)
         }.toList()
-        val tokenText = tokens.map { it.value.lowercase(Locale.ROOT) }
-        val tokenSounds = tokens.map { phonetic(it.value) }
         // Require stronger evidence for short corrections and reject competing near-matches.
         val limit = if (queryText.length <= 4) 0.26 else 0.34
-        var best: Replacement? = null
-        var bestScore = Double.POSITIVE_INFINITY
-        var nextScore = Double.POSITIVE_INFINITY
-        for (start in tokens.indices) {
-            val originalStart = tokens[start].range.first
-            for (end in start until minOf(start + query.size + 1, tokens.size)) {
-                if (end > start) {
-                    val gap = text.substring(tokens[end - 1].range.last + 1, tokens[end].range.first)
-                    if (sentenceBreak.containsMatchIn(gap)) break
-                }
-                val count = end - start + 1
-                if (count < query.size - 1) continue
-                val literal = tokenText.subList(start, end + 1).joinToString("")
-                val sounds = tokenSounds.subList(start, end + 1).joinToString("")
-                val score = minOf(distance(literal, queryText), distance(sounds, querySounds) + 0.025) +
-                    0.04 * abs(count - query.size)
-                if (score < bestScore) {
-                    nextScore = bestScore
-                    bestScore = score
-                    best = Replacement(originalStart, tokens[end].range.last + 1, replacement)
-                } else if (score < nextScore) {
-                    nextScore = score
+        fun bestMatch(forms: List<String?>, target: String, matchSpelling: Boolean = false): Replacement? {
+            var best: Replacement? = null
+            var bestScore = Double.POSITIVE_INFINITY
+            var nextScore = Double.POSITIVE_INFINITY
+            for (start in tokens.indices) {
+                val candidate = StringBuilder()
+                for (end in start until minOf(start + query.size + 1, tokens.size)) {
+                    if (end > start) {
+                        val gap = text.substring(tokens[end - 1].range.last + 1, tokens[end].range.first)
+                        if (sentenceBreak.containsMatchIn(gap)) break
+                    }
+                    candidate.append(forms[end] ?: break)
+                    val count = end - start + 1
+                    if (count < query.size - 1) continue
+                    val score = distance(candidate.toString(), target) + 0.04 * abs(count - query.size)
+                    val withinLimit = score <= limit ||
+                        (matchSpelling && query.size == 1 && count == 1 &&
+                            target.length >= 2 && candidate.length == target.length && score <= 1.0 / target.length)
+                    if (matchSpelling && !withinLimit) continue
+                    if (score < bestScore) {
+                        nextScore = bestScore
+                        bestScore = score
+                        best = if (withinLimit) {
+                            Replacement(tokens[start].range.first, tokens[end].range.last + 1, replacement)
+                        } else null
+                    } else if (score < nextScore) {
+                        nextScore = score
+                    }
                 }
             }
+            return best?.takeIf { nextScore - bestScore >= 0.06 }
         }
-        val match = if (bestScore <= limit) {
-            best?.takeIf { nextScore - bestScore >= 0.06 }
-        } else if (query.size == 1 && queryText.length == 3 && queryText.all(Char::isLetter)) {
-            spellingFallback(tokens, queryText, replacement, fallbackLanguage())
-        } else null
-        if (match == null) return null
+
+        val match = bestMatch(tokens.map { phonetic(it.value) }, querySounds) ?: run {
+            val language = fallbackLanguage() ?: return null
+            if (!usesLanguage(queryText, language)) return null
+            val spellings = tokens.map { token ->
+                token.value.lowercase(Locale.ROOT).takeIf { usesLanguage(it, language) }
+            }
+            bestMatch(spellings, queryText, matchSpelling = true)
+        } ?: return null
         val firstWord = query.first().value
         val sourceInitial = text[match.start]
         val spokenInitial = firstWord.first()
@@ -140,35 +148,25 @@ internal object VoiceCorrectionMatcher {
         return match.copy(text = match.text.replaceFirstChar { it.lowercase(Locale.ROOT) })
     }
 
-    private fun spellingFallback(
-        tokens: List<MatchResult>,
-        query: String,
-        replacement: String,
-        language: String?,
-    ): Replacement? {
-        if (language == null || !query.all { usesAlphabet(it, language) }) return null
-        // A one-letter miss in a three-letter word is just outside the regular threshold.
-        // Only relax that threshold when exactly one word in the detected language qualifies.
-        val token = tokens.singleOrNull { candidate ->
-            val word = candidate.value.lowercase(Locale.ROOT)
-            word.length == query.length && word.all { usesAlphabet(it, language) } &&
-                word.indices.count { word[it] != query[it] } == 1
-        } ?: return null
-        return Replacement(token.range.first, token.range.last + 1, replacement)
-    }
-
     private fun dominantLanguage(text: String): String? {
         val lowercase = text.lowercase(Locale.ROOT)
         val letters = lowercase.count(Char::isLetter)
         if (letters < 3) return null
-        return listOf("en", "ru").singleOrNull { language ->
-            lowercase.count { usesAlphabet(it, language) } * 3 >= letters * 2
+        return when {
+            lowercase.count { usesAlphabet(it, "en") } * 3 >= letters * 2 -> "en"
+            lowercase.count { usesAlphabet(it, "ru") || usesAlphabet(it, "uk") } * 3 >= letters * 2 ->
+                if (lowercase.any { it in "ґєії" }) "uk" else "ru"
+            else -> null
         }
     }
+
+    private fun usesLanguage(text: String, language: String): Boolean =
+        text.any { usesAlphabet(it, language) } && text.all { !it.isLetter() || usesAlphabet(it, language) }
 
     private fun usesAlphabet(letter: Char, language: String): Boolean = when (language) {
         "en" -> letter in 'a'..'z'
         "ru" -> letter in 'а'..'я' || letter == 'ё'
+        "uk" -> (letter in 'а'..'я' && letter !in "ъыэ") || letter in "ґєії"
         else -> false
     }
 

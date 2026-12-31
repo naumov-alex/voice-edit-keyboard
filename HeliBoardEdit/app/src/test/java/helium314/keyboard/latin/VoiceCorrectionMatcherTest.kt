@@ -52,9 +52,24 @@ class VoiceCorrectionMatcherTest {
     }
 
     @Test
-    fun usesSpellingForAnUnambiguousShortWordAfterTheMainMatchFails() {
+    fun usesSpellingForShortWordsAfterPhoneticMatchingFails() {
+        assertCorrection("Please go ahead.", "go", "No.", "no")
         assertCorrection("Hello, how's your pay?", "pay", "Day.", "day")
         assertCorrection("В парке был рад.", "рад", "Сад.", "сад")
+        assertCorrection("Скажи, це помилка.", "це", "Де.", "де")
+    }
+
+    @Test
+    fun usesSpellingToResolveAnAmbiguousPhoneticMatchForALongerWord() {
+        assertCorrection("Find phoneboox and foneboox.", "phoneboox", "Phonebook.", "phonebook")
+    }
+
+    @Test
+    fun usesSpellingToResolveAnAmbiguousPhoneticMatchForAWholePhrase() {
+        assertCorrection(
+            "Open the phoneboox app or the foneboox app.",
+            "phoneboox app", "Phonebook app.", "phonebook app",
+        )
     }
 
     @Test
