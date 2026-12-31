@@ -1,0 +1,4 @@
+rootProject.name = "HeliBoardEdit"
+
+include ':app'
+include ':tools:make-emoji-keys'
