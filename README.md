@@ -13,7 +13,7 @@ Dictate and fix text by voice on Android. Voice Edit Keyboard combines the [Heli
 2. Open **TinyASRtype** and grant microphone access. Under **Install Model**, choose **TinyASR (EN / RU / UK)**, tap **Import model file**, and select `tinyasr-en-ru-uk.zip` (about 39 MB). Tap **Set as Active**. Generate the ZIP with `python TinyASRtype/devtools/package-tinyasr.py`. Parakeet Ultra is also available on this screen via **Download in browser**.
 3. In Android settings, go to **Keyboard → On-screen keyboard** and enable **HeliBoardEdit** and **TinyASRtype**. The settings path may vary by device. Use the Android keyboard picker to choose **HeliBoardEdit** for everyday typing.
 4. If your device offers a separate **Voice input** or **Speech recognition** setting, select **TinyASRtype** there as well. The HeliBoardEdit microphone button uses Android's voice keyboard shortcut, so keep TinyASRtype enabled in the on-screen keyboard list. The pencil button calls TinyASRtype's speech recognizer directly.
-5. In TinyASRtype, open **Microphone, Trigger & Layout** and turn on **Instant Mode** to start dictation as soon as you tap the microphone in HeliBoardEdit. Set **Pause after speech** on the same screen. Once the pause ends, TinyASRtype inserts the text and returns to HeliBoardEdit.
+5. **Instant Mode** is on by default. Tap the microphone in HeliBoardEdit to start dictating. After a pause, TinyASRtype inserts the text and returns to HeliBoardEdit. You can adjust **Pause after speech** under **Microphone, Trigger Mode & Layout**.
 
 ## 2. Use the HeliBoardEdit toolbar
 
@@ -25,7 +25,7 @@ Try the buttons in a regular text field, such as a note. If the microphone is mi
 
 ## 3. Try dictation and voice correction
 
-- **Dictate.** Tap the microphone and speak. With Instant Mode enabled, pause to finish dictation.
+- **Dictate.** Tap the microphone and speak. Pause to finish with Instant Mode, or tap TinyASRtype’s mic again to stop. When starting a recording manually in TinyASRtype, tap once to start and again to stop.
 - **Correct.** Type `Hello, how's your pay?` in a note and leave the cursor nearby. Tap the pencil and say “day” to change `pay` to `day`. The first time, grant HeliBoardEdit microphone access and tap the pencil again to start recording. Pause to finish or tap **Finish voice correction** above the keys.
 
 ## Build the APKs

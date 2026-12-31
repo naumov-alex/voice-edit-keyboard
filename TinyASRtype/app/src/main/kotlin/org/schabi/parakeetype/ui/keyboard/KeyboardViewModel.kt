@@ -16,7 +16,9 @@ import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.inference.TranscriptResult
 import org.schabi.parakeetype.recognition.RecognitionSession
 import org.schabi.parakeetype.settings.preferences.AppPreferences
+import org.schabi.parakeetype.settings.preferences.DEFAULT_INSTANT_MODE
 import org.schabi.parakeetype.settings.preferences.DEFAULT_INSTANT_PAUSE_SECONDS
+import org.schabi.parakeetype.settings.preferences.DEFAULT_TRIGGER_MODE
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
@@ -51,12 +53,12 @@ class KeyboardViewModel(
     val uiState: StateFlow<KeyboardUiState> = _uiState.asStateFlow()
 
     /**
-     * `"HOLD"` (default) or `"TAP_TOGGLE"`.
+     * `"HOLD"` or `"TAP_TOGGLE"` (default).
      * Collected eagerly so the TalkButton always has the latest value without
      * needing a suspend context.
      */
     val triggerMode: StateFlow<String> = appPreferences.triggerMode
-        .stateIn(viewModelScope, SharingStarted.Eagerly, "HOLD")
+        .stateIn(viewModelScope, SharingStarted.Eagerly, DEFAULT_TRIGGER_MODE)
 
     /**
      * What the delete (trash) button does: `"DELETE_ALL"` (default) or
@@ -99,7 +101,7 @@ class KeyboardViewModel(
      * recording started with the talk button switches back once its text is typed.
      */
     val instantMode: StateFlow<Boolean> = appPreferences.instantMode
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, DEFAULT_INSTANT_MODE)
 
     val instantPauseSeconds: StateFlow<Int> = appPreferences.instantPauseSeconds
         .stateIn(viewModelScope, SharingStarted.Eagerly, DEFAULT_INSTANT_PAUSE_SECONDS)

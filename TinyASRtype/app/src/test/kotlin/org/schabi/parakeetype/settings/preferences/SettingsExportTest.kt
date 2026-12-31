@@ -21,24 +21,24 @@ class SettingsExportTest {
     @Test
     fun `import restores the exported settings and resets the others`() = runBlocking<Unit> {
         val rules = listOf(TextReplacement("parakeet type", "Parakeetype"), TextReplacement("Komma", ","))
-        prefs.setInstantMode(true)
-        prefs.setTriggerMode("TAP_TOGGLE")
+        prefs.setInstantMode(false)
+        prefs.setTriggerMode("HOLD")
         prefs.updateTextReplacements { rules }
         prefs.setPreferredMicId(7)
         val exported = prefs.exportSettings()
         val settings = JSONObject(exported).getJSONObject("settings")
-        assertThat(settings.getBoolean("instant_mode")).isTrue()
+        assertThat(settings.getBoolean("instant_mode")).isFalse()
         assertThat(settings.getJSONObject("text_replacements").getString("Komma")).isEqualTo(",")
 
-        prefs.setInstantMode(false)
-        prefs.setTriggerMode("HOLD")
+        prefs.setInstantMode(true)
+        prefs.setTriggerMode("TAP_TOGGLE")
         prefs.setVadSensitivity(false)
         prefs.updateTextReplacements { emptyList() }
         prefs.setPreferredMicId(9)
 
         assertThat(prefs.importSettings(exported)).isTrue()
-        assertThat(prefs.instantMode.first()).isTrue()
-        assertThat(prefs.triggerMode.first()).isEqualTo("TAP_TOGGLE")
+        assertThat(prefs.instantMode.first()).isFalse()
+        assertThat(prefs.triggerMode.first()).isEqualTo("HOLD")
         assertThat(prefs.textReplacements.first()).isEqualTo(rules)
         // Not in the file: back to its default.
         assertThat(prefs.vadSensitivity.first()).isTrue()
@@ -57,10 +57,13 @@ class SettingsExportTest {
     }
 
     @Test
-    fun `a value of the wrong type resets the setting to its default`() = runBlocking<Unit> {
-        prefs.setInstantMode(true)
+    fun `values of the wrong type reset the settings to their defaults`() = runBlocking<Unit> {
+        prefs.setInstantMode(false)
+        prefs.setTriggerMode("HOLD")
 
-        assertThat(prefs.importSettings("""{"parakeetype_settings": 1, "settings": {"instant_mode": "yes"}}""")).isTrue()
-        assertThat(prefs.instantMode.first()).isFalse()
+        val imported = """{"parakeetype_settings": 1, "settings": {"instant_mode": "yes", "trigger_mode": false}}"""
+        assertThat(prefs.importSettings(imported)).isTrue()
+        assertThat(prefs.instantMode.first()).isTrue()
+        assertThat(prefs.triggerMode.first()).isEqualTo("TAP_TOGGLE")
     }
 }

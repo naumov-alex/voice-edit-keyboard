@@ -26,8 +26,8 @@ It uses [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), Moond
 - **Speech recognizer for other apps** - implements Android's `RecognitionService` (for apps using `SpeechRecognizer`, and selectable as the system's voice-input service) and handles `RecognizerIntent.ACTION_RECOGNIZE_SPEECH` (the "tap the mic" voice input other apps launch), all on-device with the same model as the keyboard
 - **Parakeet Ultra** (Parakeet-TDT 0.6B v3, further trained) - INT8 quantized, ~630 MB, robust against background noise, runs on mid-range hardware
 - **Voice Activity Detection** - Silero VAD v6 neural network (ONNX) filters silence before it reaches the ASR model; ships in the model archive and falls back to energy-threshold VAD if it can't load
-- **Configurable trigger modes** - hold-to-talk or tap-to-toggle
-- **Instant mode** - when you switch to TinyASRtype (e.g. with the microphone key of another keyboard) it starts listening right away, types the text once you stop speaking and switches back to your keyboard - also after a recording you start with the talk button. Opt-in; off by default.
+- **Tap to Toggle** is the default trigger. Tap once to start recording and again to stop. Hold to Talk is available in settings.
+- **Instant Mode** is enabled by default. When you switch to TinyASRtype from another keyboard, it starts listening right away and returns to that keyboard after dictation.
 - **One-handed layout** - in landscape the keyboard controls are docked to the right (or left, for left-handed use); in portrait they can optionally be docked left or right too (useful on tablets); an opt-in left-handed mode mirrors the buttons (Enter on the left, drag right to lock)
 - **Keep model loaded** - keeps the ~630 MB model in RAM via a foreground service while you use another keyboard, so switching back to TinyASRtype needs no reload. On by default; can be turned off in the settings.
 - **Load model on startup** - with *Keep model loaded*, loads the model in the background after a reboot, an app update or a backup, so it is ready before you open the keyboard. On by default; can be turned off in the settings.

@@ -23,7 +23,7 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
     val triggerMode: StateFlow<String> = prefs.triggerMode.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = "HOLD",
+        initialValue = DEFAULT_TRIGGER_MODE,
     )
 
     fun setTriggerMode(mode: String) {
@@ -33,7 +33,7 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
     val instantMode: StateFlow<Boolean> = prefs.instantMode.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = false,
+        initialValue = DEFAULT_INSTANT_MODE,
     )
 
     fun setInstantMode(enabled: Boolean) {

@@ -70,7 +70,7 @@ import org.schabi.parakeetype.ui.theme.ParakeetypeKeyboardTheme
  *
  * @param uiState                Current UI state collected from [KeyboardViewModel.uiState].
  * @param isContinuous           `true` when continuous (locked) recording mode is active.
- * @param triggerMode            `"HOLD"` (default) or `"TAP_TOGGLE"`.
+ * @param triggerMode            `"HOLD"` or `"TAP_TOGGLE"`.
  * @param onRecordStart          Callback fired when the user presses the talk button.
  * @param onRecordStop           Callback fired when the user releases / stops recording.
  * @param onContinuousModeEnabled Callback fired when the drag-to-lock threshold is crossed.

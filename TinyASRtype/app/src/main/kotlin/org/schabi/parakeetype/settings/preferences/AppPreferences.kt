@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONException
 import org.json.JSONObject
 
+internal const val DEFAULT_TRIGGER_MODE = "TAP_TOGGLE"
+internal const val DEFAULT_INSTANT_MODE = true
 internal const val DEFAULT_INSTANT_PAUSE_SECONDS = 5
 internal val INSTANT_PAUSE_OPTIONS_SECONDS = listOf(1, 2, 3, 5, 8, 10)
 
@@ -29,9 +31,9 @@ class AppPreferences(private val context: Context) {
 
     private val keyTriggerMode = stringPreferencesKey("trigger_mode")
 
-    /** `"HOLD"` or `"TAP_TOGGLE"`. Defaults to `"HOLD"`. */
+    /** `"HOLD"` or `"TAP_TOGGLE"`. Defaults to `"TAP_TOGGLE"`. */
     val triggerMode: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[keyTriggerMode] ?: "HOLD"
+        prefs[keyTriggerMode] ?: DEFAULT_TRIGGER_MODE
     }
 
     suspend fun setTriggerMode(mode: String) {
@@ -43,10 +45,10 @@ class AppPreferences(private val context: Context) {
     /**
      * When `true`, the keyboard starts listening as soon as the user switches to it (e.g. with
      * another keyboard's microphone key), and switches back to the previous keyboard once the
-     * user stops speaking and the text is typed. Opt-in; defaults to `false`.
+     * user stops speaking and the text is typed. Enabled by default.
      */
     val instantMode: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[keyInstantMode] ?: false
+        prefs[keyInstantMode] ?: DEFAULT_INSTANT_MODE
     }
 
     suspend fun setInstantMode(enabled: Boolean) {
